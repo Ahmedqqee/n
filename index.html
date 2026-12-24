@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Our 2027</title>
+    <meta name="claude:search"
+        content="A New Year 2027 greeting page in English with a live countdown to midnight, fireworks on tap, and flip-open wishes for the year. Deep night blue with gold.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        * {
+            box-sizing: inherit;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: #0d1b3d;
+            color: #fff4dc;
+            font: 18px/1.8 Nunito, sans-serif;
+            text-align: center
+        }
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none
+        }
+
+        main {
+            max-width: 38rem;
+            margin: auto;
+            padding: 4rem 1.25rem
+        }
+
+        h1,
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #ffd166;
+            line-height: 1.3
+        }
+
+        h1 {
+            font-size: clamp(3rem, 13vw, 5.5rem);
+            animation: glow 2s ease-in-out infinite alternate
+        }
+
+        h2 {
+            font-size: 2.6rem;
+            margin: 4rem 0 1.5rem
+        }
+
+        #count {
+            font-size: clamp(1.5rem, 7vw, 2.5rem);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            margin: 2rem 0
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            font: inherit;
+            color: inherit;
+            background: #ffffff12;
+            border: 1px solid #ffd166;
+            border-radius: 14px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: transform .3s, background .3s
+        }
+
+        button:hover {
+            transform: scale(1.03)
+        }
+
+        button.open {
+            background: #ffd166;
+            color: #0d1b3d
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem 1.2rem;
+            justify-content: center;
+            margin-top: 2rem
+        }
+
+        nav a {
+            color: #ffd166
+        }
+
+        section {
+            scroll-margin-top: 1rem
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+            gap: 1.2rem
+        }
+
+        figure {
+            background: #fff4dc;
+            color: #0d1b3d;
+            padding: .5rem;
+            animation: swing 4s ease-in-out infinite alternate
+        }
+
+        figure div,
+        figure img {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            background: #ee7d9b;
+            font-size: 3rem
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            padding: .6rem 0;
+            border-bottom: 1px solid #ffffff30;
+            cursor: pointer
+        }
+
+        input:checked+span {
+            text-decoration: line-through;
+            color: #ffd166
+        }
+
+        @keyframes swing {
+            from {
+                transform: rotate(-3deg)
+            }
+
+            to {
+                transform: rotate(3deg)
+            }
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(60px)
+            }
+        }
+
+        section.seen {
+            animation: rise .9s both
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            figure,
+            section.seen {
+                animation: none
+            }
+        }
+
+        @keyframes glow {
+            to {
+                text-shadow: 0 0 30px #ffd166
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            h1 {
+                animation: none
+            }
+
+            canvas {
+                display: none
+            }
+        }
+
+        body {
+            background: radial-gradient(ellipse at top, #1b2450, #070a1a 70%) fixed #070a1a;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem
+        }
+
+        main {
+            max-width: 56rem
+        }
+
+        h1,
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400
+        }
+
+        h1 {
+            font-size: clamp(4rem, 18vw, 9rem);
+            background: linear-gradient(100deg, #b8892f, #fff1c1, #b8892f, #fff1c1);
+            background-size: 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 6s linear infinite;
+            padding: 0 .2em
+        }
+
+        h2 {
+            font-size: clamp(3rem, 10vw, 4.5rem);
+            margin-top: 7rem
+        }
+
+        h2::after {
+            content: "✦";
+            display: block;
+            font-size: 1.2rem
+        }
+
+        #count {
+            border-block: 1px solid #d4af37;
+            padding: 1.5rem 0;
+            color: #fff1c1
+        }
+
+        button,
+        figure {
+            border: 1px solid #d4af37;
+            box-shadow: 0 10px 30px #0008
+        }
+
+        figure {
+            padding: .7rem
+        }
+
+        .months {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+            gap: 1rem
+        }
+
+        .months p {
+            border: 1px solid #d4af37;
+            padding: 1.5rem 1rem;
+            border-radius: 999px 999px 8px 8px
+        }
+
+        .months b {
+            display: block;
+            color: #ffd166;
+            font: 400 2.2rem 'Great Vibes', cursive
+        }
+
+        #gate {
+            position: fixed;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background: #070a1a;
+            transition: opacity 1.2s, visibility 1.2s
+        }
+
+        #gate button {
+            width: 8rem;
+            height: 8rem;
+            border-radius: 50%;
+            font-size: 3rem;
+            background: #8e1f3a;
+            animation: pulse 1.4s infinite
+        }
+
+        #gate.gone {
+            opacity: 0;
+            visibility: hidden
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 300%
+            }
+        }
+
+        @keyframes pulse {
+            50% {
+                transform: scale(1.1)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            h1,
+            #gate button {
+                animation: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas></canvas>
+    <div id="gate">
+        <p>A letter is waiting for you</p><button aria-label="Open the letter"
+            onclick="document.getElementById('gate').classList.add('gone')">💌</button>
+        <p>Tap the seal to open</p>
+    </div>
+    <main>
+        <h1 id="title">Our 2027</h1>
+        <p>Another year, and I still choose you, <span id="name"></span>.</p>
+        <p id="count" role="timer"></p>
+        <p>Tap anywhere for fireworks</p>
+        <nav><a href="#memories">Memories</a><a href="#photos">Photos</a><a href="#wishbox">Wishes</a><a
+                href="#months">Our months</a><a href="#plans">Plans</a><a href="#letter">Letter</a></nav>
+        <section id="memories">
+            <h2>Our year</h2><button>The day I smiled the most: when I was with you</button><button>My favorite sound:
+                your laugh</button><button>What I learned: home is a person</button>
+        </section>
+        <section id="photos">
+            <h2>Us</h2>
+            <div class="grid">
+                <figure>
+                    <div>📷</div>Winter
+                </figure>
+                <figure>
+                    <div>📷</div>Spring
+                </figure>
+                <figure>
+                    <div>📷</div>Summer
+                </figure>
+                <figure>
+                    <div>📷</div>Autumn
+                </figure>
+            </div>
+        </section>
+        <section id="wishbox">
+            <h2>My wishes for us</h2>
+            <div id="wishes"></div>
+        </section>
+        <section id="months">
+            <h2>Twelve months of us</h2>
+            <div class="months">
+                <p><b>January</b>A fresh start, hand in hand</p>
+                <p><b>February</b>Flowers, just because</p>
+                <p><b>March</b>A long walk with no plan</p>
+                <p><b>April</b>A picnic in the sun</p>
+                <p><b>May</b>A new place to discover</p>
+                <p><b>June</b>Ice cream at midnight</p>
+                <p><b>July</b>A day by the sea</p>
+                <p><b>August</b>Sunsets and slow talks</p>
+                <p><b>September</b>Learn something together</p>
+                <p><b>October</b>Movie night marathon</p>
+                <p><b>November</b>Say thank you, properly</p>
+                <p><b>December</b>Look back and smile</p>
+            </div>
+        </section>
+        <section id="plans">
+            <h2>Things to do in 2027</h2><label><input type="checkbox"> <span>Watch a sunrise
+                    together</span></label><label><input type="checkbox"> <span>Take a trip somewhere
+                    new</span></label><label><input type="checkbox"> <span>Cook dinner
+                    together</span></label><label><input type="checkbox"> <span>Take a hundred silly
+                    photos</span></label>
+        </section>
+        <section id="letter">
+            <h2>A letter for you</h2>
+            <p>I don’t need a new year to start loving you again, because I never stopped. I just want this one to be
+                kinder to you, full of things that make you happy, and to have me beside you for all of it.</p>
+        </section>
+    </main>
+    <script>
+        const NAME = "my love";
+        const WISHES = ["More trips together", "Fewer goodbyes, longer hugs", "Your dreams coming true", "Laughing until we can't breathe"];
+        document.getElementById('name').textContent = NAME;
+        WISHES.forEach((w, i) => {
+            const b = document.createElement('button');
+            b.textContent = 'Wish ' + (i + 1) + ' ✨';
+            b.onclick = () => { b.textContent = w; b.classList.add('open'); };
+            document.getElementById('wishes').append(b);
+        });
+        const target = new Date(2027, 0, 1);
+        function tick() {
+            const s = Math.floor((target - Date.now()) / 1000);
+            document.getElementById('count').textContent = s > 0
+                ? `${Math.floor(s / 86400)}d ${Math.floor(s / 3600) % 24}h ${Math.floor(s / 60) % 60}m ${s % 60}s`
+                : 'Happy New Year! 🎆';
+        }
+        tick(); setInterval(tick, 1000);
+        const cv = document.querySelector('canvas'), x = cv.getContext('2d');
+        let parts = [];
+        function size() { cv.width = innerWidth; cv.height = innerHeight; }
+        size(); addEventListener('resize', size);
+        function boom(px, py) {
+            const color = `hsl(${Math.random() * 360} 90% 68%)`;
+            for (let i = 0; i < 60; i++) { const a = Math.random() * 7, v = 1 + Math.random() * 4; parts.push({ x: px, y: py, dx: Math.cos(a) * v, dy: Math.sin(a) * v, life: 70, color }); }
+        }
+        addEventListener('click', e => boom(e.clientX, e.clientY));
+        setInterval(() => boom(Math.random() * cv.width, Math.random() * cv.height * .5), 1200);
+        const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } }));
+        document.querySelectorAll('section').forEach(s => seen.observe(s));
+        (function draw() {
+            x.clearRect(0, 0, cv.width, cv.height);
+            parts = parts.filter(p => p.life-- > 0);
+            parts.forEach(p => { p.x += p.dx; p.y += p.dy; p.dy += .04; x.globalAlpha = p.life / 70; x.fillStyle = p.color; x.fillRect(p.x, p.y, 3, 3); });
+            requestAnimationFrame(draw);
+        })();
+    </script>
+</body>
+
+</html>
